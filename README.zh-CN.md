@@ -24,19 +24,9 @@
 
 ## 桌面架构
 
-```mermaid
-flowchart LR
-    A["原生输入助手"] -->|JSON Lines| B["Electron 主进程 / 输入桥"]
-    B --> C["各屏幕的轮盘与覆盖层"]
-    B --> D["设置与托盘"]
-    B --> E["可选：房间与 AI 队友"]
-    classDef source fill:#F9E9CD,stroke:#9A642F,color:#302319
-    classDef core fill:#E5F1F6,stroke:#4A8198,color:#142F3A
-    classDef view fill:#ECE8F8,stroke:#7865A8,color:#2C2148
-    class A source
-    class B core
-    class C,D,E view
-```
+![lolPing 桌面架构](docs/media/desktop-workflow-zh.svg)
+
+原生输入助手通过 JSON Lines 连接 Electron 主进程，再分发到覆盖层、设置和可选服务。
 
 实现入口：[原生助手](native/hook-helper)、[输入桥](src/main/inputBridge.ts)、[覆盖层](src/renderer/overlay)、[设计说明](docs/design.md)。
 
