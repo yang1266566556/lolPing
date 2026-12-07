@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-labelledby="t d">
+<title id="t">lolPing 桌面架构</title><desc id="d">原生输入助手通过 JSON Lines 连接 Electron 主进程，再分发到覆盖层、设置和可选服务。</desc>
+<rect x="1" y="1" width="898" height="288" rx="20" fill="#fbfcff" stroke="#dce3ed" stroke-width="2"/>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#635977"/></marker></defs>
+<g fill="none" stroke="#635977" stroke-width="2"><path d="M450 89V119H174V145" marker-end="url(#arr)"/><path d="M450 89V119H450V145" marker-end="url(#arr)"/><path d="M450 89V119H726V145" marker-end="url(#arr)"/></g>
+<g text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',Arial,sans-serif">
+<rect x="190" y="29" width="520" height="60" rx="12" fill="#302744"/><text x="450" y="67" fill="#fff" font-size="24" font-weight="700">原生输入助手 → Electron 处理</text>
+<rect x="46" y="146" width="256" height="111" rx="12" fill="#f9e9cd" stroke="#635977" stroke-opacity=".45"/><text x="174" y="181" fill="#302744" font-size="24" font-weight="700">屏幕覆盖层</text><text x="174" y="213" fill="#302744" font-size="18">轮盘与特效</text><text x="174" y="239" fill="#302744" font-size="18">每块屏幕各自显示</text>
+<rect x="322" y="146" width="256" height="111" rx="12" fill="#e5f1f6" stroke="#635977" stroke-opacity=".45"/><text x="450" y="181" fill="#302744" font-size="24" font-weight="700">桌面界面</text><text x="450" y="213" fill="#302744" font-size="18">设置与托盘</text><text x="450" y="239" fill="#302744" font-size="18">管理本地交互</text>
+<rect x="598" y="146" width="256" height="111" rx="12" fill="#ece8f8" stroke="#635977" stroke-opacity=".45"/><text x="726" y="181" fill="#302744" font-size="24" font-weight="700">可选功能</text><text x="726" y="213" fill="#302744" font-size="18">房间与 AI 队友</text><text x="726" y="239" fill="#302744" font-size="18">启用后使用</text>
+
+</g></svg>
