@@ -1,30 +1,44 @@
 <h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
 
+<p align="center"><strong>A ping wheel for the desktop</strong></p>
+<p align="center">Mark something on your screen without switching apps. Hold a key, drag, and release.</p>
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">
-  English | <a href="README.zh-CN.md">简体中文</a>
+  <a href="https://github.com/darrenprx/lolPing/releases/latest">Upstream downloads</a> ·
+  <a href="docs/linux.md">Linux X11 build</a> ·
+  <a href="#desktop-architecture">Architecture</a> ·
+  <a href="LICENSE">MIT license</a>
 </p>
+<p align="center"><img src="docs/media/demo.gif" width="880" alt="The lolPing wheel places Enemy Missing markers on a desktop app"></p>
 
-<p align="center">
-  League of Legends pings and emotes for your whole desktop, on Windows and macOS.<br>
-  Hold <b>Alt</b> (<b>⌥ Option</b> on a Mac), drag, and let go on a ping. The animation pops and the sound plays on top of any app, on any monitor.<br>
-  Hold <b>Ctrl</b> (<b>⌃ Control</b> on a Mac) and drag for the emote wheel: League's emotes, or your own images.<br>
-  Turn on the AI teammate and ping anything with <b>Win</b> (<b>⌘</b>) to have a model or a coding agent answer at that spot.
-</p>
+This repository is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. Windows and macOS downloads below are upstream releases, not binaries published by this fork. The experimental Linux X11 build is documented separately.
 
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><b>Download for Windows</b></a> ·
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><b>Download for Mac</b></a> (Apple Silicon, experimental)
-</p>
+| Feature | What it does |
+| --- | --- |
+| Ping wheel | Hold **Alt**, drag and release to place a signal with sound. On Mac, use **Option**. |
+| Emote wheel | Hold **Ctrl** (**Control** on Mac) to use League emotes or import your own images. |
+| Rooms | Share desktop pings with friends in the same room. See [room setup and privacy](#ping-with-friends-rooms). |
+| AI teammate | Optional. Turn it on, then use **Win** (**Command** on Mac) to ask at a point on screen. See [setup and privacy](#ai-teammate). |
 
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/actions/workflows/ci.yml"><img src="https://github.com/darrenprx/lolPing/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><img src="https://img.shields.io/github/v/release/darrenprx/lolPing" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/darrenprx/lolPing" alt="MIT license"></a>
-</p>
+Whole-desktop captures can show pings and emotes. lolPing overlays the desktop; it does not read, change or hook into League itself.
 
-<p align="center"><img src="docs/media/demo.gif" width="880" alt="An app freezes with a not-responding dialog, and the ping wheel drops three Enemy Missing pings on it"></p>
+## Desktop architecture
 
-Pings and emotes show up in whole-screen capture, so friends watching your Discord or OBS stream see them too. lolPing is a desktop toy: it doesn't read, change or hook into League itself.
+```mermaid
+flowchart LR
+    A["Native input helper"] -->|JSON lines| B["Electron main / input bridge"]
+    B --> C["Per-display overlay"]
+    B --> D["Settings and tray"]
+    B --> E["Optional rooms / AI teammate"]
+    classDef source fill:#F9E9CD,stroke:#9A642F,color:#302319
+    classDef core fill:#E5F1F6,stroke:#4A8198,color:#142F3A
+    classDef view fill:#ECE8F8,stroke:#7865A8,color:#2C2148
+    class A source
+    class B core
+    class C,D,E view
+```
+
+See [native helper](native/hook-helper), [input bridge](src/main/inputBridge.ts), [overlay renderer](src/renderer/overlay), and [design notes](docs/design.md).
 
 ## Linux (experimental)
 

@@ -1,30 +1,44 @@
 <h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
 
+<p align="center"><strong>随手标记桌面的信号轮盘</strong></p>
+<p align="center">不用切换应用。按住触发键拖动，松手即可发出信号。</p>
+<p align="center"><a href="README.md">English</a> · 简体中文</p>
 <p align="center">
-  <a href="README.md">English</a> | 简体中文
+  <a href="https://github.com/darrenprx/lolPing/releases/latest">上游版本下载</a> ·
+  <a href="docs/linux.md">Linux X11 构建</a> ·
+  <a href="#桌面架构">桌面架构</a> ·
+  <a href="LICENSE">MIT 许可证</a>
 </p>
+<p align="center"><img src="docs/media/demo.zh-CN.gif" width="880" alt="lolPing 轮盘在桌面应用上发出敌人消失信号"></p>
 
-<p align="center">
-  把英雄联盟的信号和表情搬到整个桌面，支持 Windows、macOS，以及实验性的 Linux X11 版本。<br>
-  按住 <b>Alt</b>（Mac 上是 <b>⌥ Option</b>）拖动，在想要的信号上松开：动画弹出、音效响起，任何程序之上、任何显示器上都可以。<br>
-  按住 <b>Ctrl</b>（Mac 上是 <b>⌃ Control</b>）拖动打开表情轮盘：英雄联盟的表情，或你自己的图片。<br>
-  打开 AI 队友后，按住 <b>Win</b>（<b>⌘</b>）对任何东西发信号，模型或编程代理会在那个位置回答。
-</p>
+本仓库派生自 Danrui Meng 开发的 [darrenprx/lolPing](https://github.com/darrenprx/lolPing)。下文 Windows 和 macOS 的下载是上游发布版，并非本仓库发布的二进制包。实验性 Linux X11 构建另有说明。
 
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><b>下载 Windows 版</b></a> ·
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><b>下载 Mac 版</b></a>（Apple 芯片，实验性）
-</p>
+| 功能 | 怎么用 |
+| --- | --- |
+| 信号轮盘 | 按住 **Alt** 拖动，在扇区松手发出带音效的信号；Mac 用 **Option**。 |
+| 表情轮盘 | 按住 **Ctrl**（Mac 上的 **Control**），选用游戏表情或自己导入的图片。 |
+| 房间 | 同一房间里的朋友可以互相看到桌面信号。 |
+| AI 队友 | 默认关闭。开启后，用 **Win**（Mac 上的 **Command**）在屏幕位置提问。 |
 
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/actions/workflows/ci.yml"><img src="https://github.com/darrenprx/lolPing/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/darrenprx/lolPing/releases/latest"><img src="https://img.shields.io/github/v/release/darrenprx/lolPing" alt="最新版本"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/darrenprx/lolPing" alt="MIT 许可证"></a>
-</p>
+全屏录制可以录到信号与表情。lolPing 运行在桌面上，不会读取、修改或注入英雄联盟本身。
 
-<p align="center"><img src="docs/media/demo.zh-CN.gif" width="880" alt="一个程序卡死弹出“未响应”对话框，信号轮盘在上面连发三个“敌人消失”信号"></p>
+## 桌面架构
 
-信号和表情会出现在全屏录制/共享画面里，所以在 Discord 或 OBS 上看你直播的朋友也能看到。lolPing 只是一个桌面小玩具：它不会读取、修改或注入英雄联盟本身。
+```mermaid
+flowchart LR
+    A["原生输入助手"] -->|JSON Lines| B["Electron 主进程 / 输入桥"]
+    B --> C["各屏幕的轮盘与覆盖层"]
+    B --> D["设置与托盘"]
+    B --> E["可选：房间与 AI 队友"]
+    classDef source fill:#F9E9CD,stroke:#9A642F,color:#302319
+    classDef core fill:#E5F1F6,stroke:#4A8198,color:#142F3A
+    classDef view fill:#ECE8F8,stroke:#7865A8,color:#2C2148
+    class A source
+    class B core
+    class C,D,E view
+```
+
+实现入口：[原生助手](native/hook-helper)、[输入桥](src/main/inputBridge.ts)、[覆盖层](src/renderer/overlay)、[设计说明](docs/design.md)。
 
 ## 安装
 
