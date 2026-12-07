@@ -1,34 +1,37 @@
-<h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
+# lolPing
 
-<p align="center"><strong>随手标记桌面的信号轮盘</strong></p>
-<p align="center">不用切换应用。按住触发键拖动，松手即可发出信号。</p>
-<p align="center"><a href="README.md">English</a> · 简体中文</p>
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest">上游版本下载</a> ·
-  <a href="docs/linux.md">Linux X11 构建</a> ·
-  <a href="#桌面架构">桌面架构</a> ·
-  <a href="LICENSE">MIT 许可证</a>
-</p>
-<p align="center"><img src="docs/media/demo.zh-CN.gif" width="880" alt="lolPing 轮盘在桌面应用上发出敌人消失信号"></p>
+<img src="docs/media/signal-guide.zh-CN.svg" width="920" alt="lolPing：跨应用的桌面信号轮盘。按住、拖动、松开。">
 
-本仓库派生自 Danrui Meng 开发的 [darrenprx/lolPing](https://github.com/darrenprx/lolPing)。下文 Windows 和 macOS 的下载是上游发布版，并非本仓库发布的二进制包。实验性 Linux X11 构建另有说明。
+[English](README.md) · 简体中文 · [上游版本下载](https://github.com/darrenprx/lolPing/releases/latest) · [按键速查](#使用) · [信号怎样显示到屏幕上](#桌面架构)
 
-| 功能 | 怎么用 |
+讲解一个报错、按钮或段落时，不必切换应用。按住 **Alt**（Mac 用 **Option**），拖向一个扇区再松手，轮盘打开的位置就会出现带音效的标记；在中心松手则取消。希望观众看到标记时请共享**整个屏幕**，单窗口共享不会录到这层标记。
+
+这是 Danrui Meng 开发的 [darrenprx/lolPing](https://github.com/darrenprx/lolPing) 的派生仓库。Windows 和 macOS 下载链接指向**上游发布版**，并非这个分支打包的程序。
+
+## 看一次手势演示
+
+![仓库演示页打开轮盘，在“未响应”的窗口上放下问号信号。](docs/media/demo.zh-CN.gif)
+
+动图录自仓库的[浏览器演示页](site)，它复用了实际的[信号层渲染代码](src/renderer/overlay)。动图展示轮盘和标记，不是操作系统全局输入钩子的实测。更换触发键或扇区内容，可看[设置界面](#设置)。
+
+| 想做什么 | 从哪里开始 |
 | --- | --- |
-| 信号轮盘 | 按住 **Alt** 拖动，在扇区松手发出带音效的信号；Mac 用 **Option**。 |
-| 表情轮盘 | 按住 **Ctrl**（Mac 上的 **Control**），选用游戏表情或自己导入的图片。 |
-| 房间 | 同一房间里的朋友可以互相看到桌面信号。 |
-| AI 队友 | 默认关闭。开启后，用 **Win**（Mac 上的 **Command**）在屏幕位置提问。 |
+| 在自己的屏幕上标记或发表情 | **Alt** 发信号，**Ctrl** 发表情。[其他按键和 Mac 对照](#使用) |
+| 让朋友在自己的屏幕上看到标记 | 创建或加入[房间](#和朋友一起发信号房间)。 |
+| 针对屏幕上的某点提问 | 主动开启 [AI 队友](#ai-队友)，并先了解会发给服务商哪些内容。 |
 
-全屏录制可以录到信号与表情。lolPing 运行在桌面上，不会读取、修改或注入英雄联盟本身。
+**选择版本：**[Windows 11 x64](#windows) · [Apple 芯片 Mac，macOS 13+（实验性）](#macos实验性) · [Linux X11 源码构建（实验性，不支持 Wayland）](docs/linux.md)。
 
 ## 桌面架构
 
-![lolPing 桌面架构](docs/media/desktop-workflow-zh.svg)
+![本地助手识别手势，Electron 解析事件，显示器上的信号层绘制标记。房间和 AI 队友是独立的可选功能。](docs/media/input-path.zh-CN.svg)
 
-原生输入助手通过 JSON Lines 连接 Electron 主进程，再分发到覆盖层、设置和可选服务。
+1. [原生 C++ 助手](native/hook-helper)判断一次拖动是不是轮盘手势。
+2. [输入桥](src/main/inputBridge.ts)逐行读取助手输出的 JSON，把事件交给 Electron。
+3. [信号层](src/renderer/overlay)在相应显示器上绘制轮盘和标记。本地发信号不需要加入房间，也不需要 AI 服务商。
 
-实现入口：[原生助手](native/hook-helper)、[输入桥](src/main/inputBridge.ts)、[覆盖层](src/renderer/overlay)、[设计说明](docs/design.md)。
+消息格式和多屏坐标见[设计说明](docs/design.md)；可选网络功能的边界分别见[房间](#和朋友一起发信号房间)和 [AI 队友](#ai-队友)。
+
 
 ## 安装
 

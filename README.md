@@ -1,34 +1,37 @@
-<h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
+# lolPing
 
-<p align="center"><strong>A ping wheel for the desktop</strong></p>
-<p align="center">Mark something on your screen without switching apps. Hold a key, drag, and release.</p>
-<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest">Upstream downloads</a> ·
-  <a href="docs/linux.md">Linux X11 build</a> ·
-  <a href="#desktop-architecture">Architecture</a> ·
-  <a href="LICENSE">MIT license</a>
-</p>
-<p align="center"><img src="docs/media/demo.gif" width="880" alt="The lolPing wheel places Enemy Missing markers on a desktop app"></p>
+<img src="docs/media/signal-guide.svg" width="920" alt="lolPing: a desktop ping wheel. Hold, drag, release.">
 
-This repository is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. Windows and macOS downloads below are upstream releases, not binaries published by this fork. The experimental Linux X11 build is documented separately.
+English · [简体中文](README.zh-CN.md) · [Upstream download](https://github.com/darrenprx/lolPing/releases/latest) · [Controls](#use) · [How input travels](#desktop-architecture)
 
-| Feature | What it does |
+Point at a button, an error, or a line of text without leaving the app you're explaining. Hold **Alt** (Mac: **Option**), drag toward a slice, and release. A marker and its sound play where the wheel opened. Lifting in the centre cancels. Share your **whole screen** if viewers should see the marker; sharing only a window does not include the overlay.
+
+This is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. The download link is for **upstream** Windows and macOS releases, not builds of this fork.
+
+## Watch the gesture
+
+![The browser demo opens the wheel and drops a question-mark ping over an unresponsive app.](docs/media/demo.gif)
+
+The [browser demo](site) uses the project's [overlay renderer](src/renderer/overlay). The GIF was recorded there; it shows the wheel and marker, not an OS-level test of the global input hook. See the [settings screenshot](#settings) to change triggers and wheel slots.
+
+| What you want to do | Where to start |
 | --- | --- |
-| Ping wheel | Hold **Alt**, drag and release to place a signal with sound. On Mac, use **Option**. |
-| Emote wheel | Hold **Ctrl** (**Control** on Mac) to use League emotes or import your own images. |
-| Rooms | Share desktop pings with friends in the same room. See [room setup and privacy](#ping-with-friends-rooms). |
-| AI teammate | Optional. Turn it on, then use **Win** (**Command** on Mac) to ask at a point on screen. See [setup and privacy](#ai-teammate). |
+| Mark or react on your own screen | **Alt** for pings; **Ctrl** for emotes. [Controls and Mac mappings](#use) |
+| Point something out to another person | Create or join a [room](#ping-with-friends-rooms). Peers receive the marker on their own screens. |
+| Ask about something at a position | Opt into the [AI teammate](#ai-teammate). Check what is sent before choosing a provider. |
 
-Whole-desktop captures can show pings and emotes. lolPing overlays the desktop; it does not read, change or hook into League itself.
+**Choose a build:** [Windows 11 x64](#windows) · [Apple Silicon Macs, macOS 13+ (experimental)](#macos-experimental) · [Linux X11 source build (experimental; not Wayland)](docs/linux.md).
 
 ## Desktop architecture
 
-![lolPing desktop architecture](docs/media/desktop-workflow.svg)
+![The native helper recognises the gesture; Electron parses the event; a per-display overlay draws the marker. Rooms and the AI teammate are separate optional features.](docs/media/input-path.svg)
 
-Native events reach Electron through JSON lines. Electron routes them to the overlays, UI and optional integrations.
+1. The [C++ helper](native/hook-helper) decides whether a drag belongs to the wheel.
+2. The [input bridge](src/main/inputBridge.ts) reads line-delimited JSON from the helper and hands events to Electron.
+3. The [overlay](src/renderer/overlay) draws the wheel and then the marker. A local ping does not require a room or an AI provider.
 
-See [native helper](native/hook-helper), [input bridge](src/main/inputBridge.ts), [overlay renderer](src/renderer/overlay), and [design notes](docs/design.md).
+For message formats and display coordinates, see the [design notes](docs/design.md). For optional network features, see [rooms](#ping-with-friends-rooms) and the [teammate's privacy settings](#ai-teammate).
+
 
 ## Linux (experimental)
 
