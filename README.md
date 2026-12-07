@@ -24,19 +24,9 @@ Whole-desktop captures can show pings and emotes. lolPing overlays the desktop; 
 
 ## Desktop architecture
 
-```mermaid
-flowchart LR
-    A["Native input helper"] -->|JSON lines| B["Electron main / input bridge"]
-    B --> C["Per-display overlay"]
-    B --> D["Settings and tray"]
-    B --> E["Optional rooms / AI teammate"]
-    classDef source fill:#F9E9CD,stroke:#9A642F,color:#302319
-    classDef core fill:#E5F1F6,stroke:#4A8198,color:#142F3A
-    classDef view fill:#ECE8F8,stroke:#7865A8,color:#2C2148
-    class A source
-    class B core
-    class C,D,E view
-```
+![lolPing desktop architecture](docs/media/desktop-workflow.svg)
+
+Native events reach Electron through JSON lines. Electron routes them to the overlays, UI and optional integrations.
 
 See [native helper](native/hook-helper), [input bridge](src/main/inputBridge.ts), [overlay renderer](src/renderer/overlay), and [design notes](docs/design.md).
 
