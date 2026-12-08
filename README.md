@@ -1,12 +1,28 @@
-# lolPing
+<h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
 
 <img src="docs/media/signal-guide.svg" width="920" alt="lolPing: a desktop ping wheel. Hold, drag, release.">
 
-English · [简体中文](README.zh-CN.md) · [Upstream download](https://github.com/darrenprx/lolPing/releases/latest) · [Controls](#use) · [How input travels](#desktop-architecture)
+<p align="center"><strong>A ping wheel for the desktop</strong></p>
+<p align="center">Mark something on your screen without switching apps. Hold a key, drag, and release.</p>
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="https://github.com/darrenprx/lolPing/releases/latest">Upstream downloads</a> ·
+  <a href="docs/linux.md">Linux X11 build</a> ·
+  <a href="#desktop-architecture">Architecture</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
+<p align="center"><img src="docs/media/demo.gif" width="880" alt="The lolPing wheel places Enemy Missing markers on a desktop app"></p>
 
-Point at a button, an error, or a line of text without leaving the app you're explaining. Hold **Alt** (Mac: **Option**), drag toward a slice, and release. A marker and its sound play where the wheel opened. Lifting in the centre cancels. Share your **whole screen** if viewers should see the marker; sharing only a window does not include the overlay.
+This repository is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. Windows and macOS downloads below are upstream releases, not binaries published by this fork. The experimental Linux X11 build is documented separately.
 
-This is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. The download link is for **upstream** Windows and macOS releases, not builds of this fork.
+| Feature | What it does |
+| --- | --- |
+| Ping wheel | Hold **Alt**, drag and release to place a signal with sound. On Mac, use **Option**. |
+| Emote wheel | Hold **Ctrl** (**Control** on Mac) to use League emotes or import your own images. |
+| Rooms | Share desktop pings with friends in the same room. See [room setup and privacy](#ping-with-friends-rooms). |
+| AI teammate | Optional. Turn it on, then use **Win** (**Command** on Mac) to ask at a point on screen. See [setup and privacy](#ai-teammate). |
+
+Whole-desktop captures can show pings and emotes. lolPing overlays the desktop; it does not read, change or hook into League itself.
 
 ## Watch the gesture
 
