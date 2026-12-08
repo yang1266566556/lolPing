@@ -1,42 +1,33 @@
-<h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/media/native-wheel-mobile.png">
+  <img src="docs/media/native-wheel.png" width="1040" alt="An actual wheel frame from the project’s recorded demo. Hold a key, aim, and release.">
+</picture>
 
-<img src="docs/media/signal-guide.svg" width="920" alt="lolPing: a desktop ping wheel. Hold, drag, release.">
+# lolPing · Desktop signal wheel
 
-<p align="center"><strong>A ping wheel for the desktop</strong></p>
-<p align="center">Mark something on your screen without switching apps. Hold a key, drag, and release.</p>
-<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest">Upstream downloads</a> ·
-  <a href="docs/linux.md">Linux X11 build</a> ·
-  <a href="#desktop-architecture">Architecture</a> ·
-  <a href="LICENSE">MIT license</a>
-</p>
-<p align="center"><img src="docs/media/demo.gif" width="880" alt="The lolPing wheel places Enemy Missing markers on a desktop app"></p>
+Point at the stalled dialog, not the whole screen. Hold **Alt** (Mac: **Option**), drag towards a signal, and release. Let go in the centre to cancel. To include the overlay on a call, share the **whole desktop**, not a single window.
 
-This repository is a fork of [darrenprx/lolPing](https://github.com/darrenprx/lolPing), originally by Danrui Meng. Windows and macOS downloads below are upstream releases, not binaries published by this fork. The experimental Linux X11 build is documented separately.
+[简体中文](README.zh-CN.md)　·　[Controls](#use)　·　[Install](#install)　·　[Upstream releases](https://github.com/darrenprx/lolPing/releases/latest)
 
-| Feature | What it does |
-| --- | --- |
-| Ping wheel | Hold **Alt**, drag and release to place a signal with sound. On Mac, use **Option**. |
-| Emote wheel | Hold **Ctrl** (**Control** on Mac) to use League emotes or import your own images. |
-| Rooms | Share desktop pings with friends in the same room. See [room setup and privacy](#ping-with-friends-rooms). |
-| AI teammate | Optional. Turn it on, then use **Win** (**Command** on Mac) to ask at a point on screen. See [setup and privacy](#ai-teammate). |
-
-Whole-desktop captures can show pings and emotes. lolPing overlays the desktop; it does not read, change or hook into League itself.
+**This fork tracks [Danrui Meng’s original project](https://github.com/darrenprx/lolPing).** The Windows and macOS downloads linked here are upstream builds, not packages released by this fork. See [Linux X11](docs/linux.md) for the experimental source-build path.
 
 ## Watch the gesture
 
-![The browser demo opens the wheel and drops a question-mark ping over an unresponsive app.](docs/media/demo.gif)
+![The initial desktop, an open wheel and a placed question mark, extracted from frames 0, 40 and 65 of the repository demo.](docs/media/native-gesture.png)
 
-The [browser demo](site) uses the project's [overlay renderer](src/renderer/overlay). The GIF was recorded there; it shows the wheel and marker, not an OS-level test of the global input hook. See the [settings screenshot](#settings) to change triggers and wheel slots.
+**The gesture in three frames.** From left: the target dialog, the open wheel, the placed marker. These frames and the [animated recording](docs/media/demo.gif) use the project's own [overlay renderer](src/renderer/overlay) in its browser demo. They do not validate the operating system's global shortcut.
 
-| What you want to do | Where to start |
-| --- | --- |
-| Mark or react on your own screen | **Alt** for pings; **Ctrl** for emotes. [Controls and Mac mappings](#use) |
-| Point something out to another person | Create or join a [room](#ping-with-friends-rooms). Peers receive the marker on their own screens. |
-| Ask about something at a position | Opt into the [AI teammate](#ai-teammate). Check what is sent before choosing a provider. |
+<details><summary>Play the recorded gesture (GIF)</summary>
 
-**Choose a build:** [Windows 11 x64](#windows) · [Apple Silicon Macs, macOS 13+ (experimental)](#macos-experimental) · [Linux X11 source build (experimental; not Wayland)](docs/linux.md).
+![Archived recording of the wheel and question-mark marker.](docs/media/demo.gif)
+
+</details>
+
+| Choose the interaction | What happens |
+| :-- | :-- |
+| **Point** · Alt / Option | Draws a signal on this display. No room or AI provider is needed. [Controls](#use) |
+| **React** · Ctrl / Control | Opens the emote wheel. [Wheel configuration](#settings) |
+| **Collaborate** · optional | Join a [room](#ping-with-friends-rooms) to send a marker to peers, or configure an [AI teammate](#ai-teammate) to ask about a position. Read the permissions before enabling it. |
 
 ## Desktop architecture
 
@@ -120,6 +111,8 @@ Settings are saved in `%APPDATA%\lolPing\settings.json` on Windows and `~/Librar
 
 ## Updates
 
+<details><summary>Read: Updates</summary>
+
 lolPing checks GitHub for a new version 10 seconds after it starts, then every 6 hours. When there is one, you get a notice on screen, and the tray menu and **Settings → App → About** offer **Update**. It asks first: nothing downloads until you click.
 
 - **Windows:** one click downloads the installer, verifies it, installs it silently into the same folder and restarts lolPing. The settings window opens after the restart.
@@ -128,7 +121,11 @@ lolPing checks GitHub for a new version 10 seconds after it starts, then every 6
 - **Check for updates automatically** (Settings → App, on by default) controls the scheduled checks. With it off, lolPing contacts GitHub only when you click **Check for updates** or **Update**.
 - **Privacy:** a check tells GitHub your IP address and lolPing's version, nothing else.
 
+</details>
+
 ## Ping with friends (rooms)
+
+<details><summary>Read: Ping with friends (rooms)</summary>
 
 Join a room and everyone in it sees your pings on their own screen, at the same spot (scaled to their resolution), with your name under them. Their pings show up on yours. It works between Windows and Mac.
 
@@ -143,13 +140,17 @@ Join a room and everyone in it sees your pings on their own screen, at the same 
 - **Text:** press **Alt + T** (**⌥T** on a Mac), type up to 120 characters and press **Enter**. Esc cancels. Friends see the line with your name, either at the spot where your pointer was or scrolling across the top of their screen, as they chose in Settings → Room. You see it too. `/ff`, `/noff` and `/ready` work as in League's chat and are not sent as text.
 - **Votes:** `/ff` or the **Surrender** button on the panel starts a surrender vote. It passes when 70% of the people in the room say yes (4 of 5), and ends early once the result is clear. **Ready check** needs everyone to accept. **Kick** (the button on a person's row) removes someone when more than half of the others say yes. Votes last 60 seconds, a ready check 15. A missing answer counts as no. Answer a surrender or kick vote with the ✓ and ✗ at the right edge of your screen, and a ready check with Accept or Decline in the centre, which plays League's ready check sounds at your ping volume; they take clicks without taking focus from your game or app.
 - **Kick is best effort:** every app counts the votes itself, so a lost packet can leave someone in a room that others have left. A kicked person can join again by typing the room code again; to keep someone out, leave and create a new room.
-- **Room panel:** hold **Tab** to see everyone in the room, with their tag colour, whether they are on, paused, muted or can't see text and votes, and whether they are on your network or the internet. Click a name to post "<name> - Alive", as on League's scoreboard. The speaker button mutes one person. The **History** tab lists this session's text and vote results, up to 200 lines, and is cleared when you leave.
+- **Room panel:** hold **Tab** to see everyone in the room, with their tag colour, whether they are on, paused, muted or can't see text and votes, and whether they are on your network or the internet. Click a name to post `<name> - Alive`, as on League's scoreboard. The speaker button mutes one person. The **History** tab lists this session's text and vote results, up to 200 lines, and is cleared when you leave.
 - **Tab and other apps:** while you are in a room, a held Tab doesn't reach other apps, because the panel takes it. Alt + Tab, Ctrl + Tab and Shift + Tab are not touched, and a fullscreen game keeps its own Tab while **Pause in fullscreen apps** is on (Windows). Outside a room, or with lolPing paused, Tab works as usual. You can pick another panel key or turn the panel off in Settings → Room and Settings → Features.
 - **Mute room**, muting one person, and an **Incoming ping, emote and text limit** (up to Unlimited, counted together) keep the spam under control. Pausing lolPing with the shortcut pauses all room content too.
 - A room holds up to 16 people. To remove someone, start a kick vote, or leave and create a new room.
 - **Privacy:** pings, emotes, text, votes, your emote images and names are end-to-end encrypted with a key made from the room code, and text and votes use no new network hosts. People on your network can see your local IP address. With internet connections on, public relays see your IP address, an anonymous room ID and when you send, but never your content, images or name. Turn **Allow internet connections** off to stay on your local network.
 
+</details>
+
 ## AI teammate
+
+<details><summary>Read: AI teammate</summary>
 
 Ping something on your screen with the ask wheel and an AI teammate answers at that spot: a short line, its own pings on what it means, and a card with the full answer. It can also do the thing you pinged, after asking you. It uses a model you have a key for, a local model, or a coding agent on your computer. It is off until you turn it on in **Settings → Features**, and works on Windows and macOS (not on Linux yet).
 
@@ -179,12 +180,14 @@ Each ping asks for something. You can rename each one, change what it asks for, 
 - **Same key:** the ask key can be the ping key (**Same as the ping key**). Your pings then go to the teammate only, not to friends in a room.
 - **Doing things:** copy happens at once. Paste, replace, a calendar event and opening a link ask first on a card: **Allow once**, **Always allow** or **Decline**. A form fill always shows a preview of every field first, never fills passwords, card numbers or ID numbers, and never submits. Paste waits until your hands are off the mouse and keyboard, and puts your clipboard back after. **Always allowed** in Settings lists what you allowed for good, each with Remove.
 - **Profiles:** Anthropic, OpenAI, Google Gemini, DeepSeek, Qwen, Kimi, GLM, Doubao, MiniMax, Mistral, xAI, OpenRouter, Ollama, LM Studio, or any OpenAI-compatible address. **App rules** send asks from one app to one profile, and a **Whole picture profile** can take the long answers.
-- **Coding agents:** Claude Code and DeepSeek Harness are tested. Codex, Gemini CLI, Qwen Code, Copilot CLI, Cursor CLI, opencode, Kimi Code, Auggie, Goose, Droid, Qoder CLI and Kiro CLI are included but not tested yet. An agent runs in its project folder, a fixed one or the one open in your editor. lolPing asks you before Claude Code edits a file or runs a command; other agents follow their own approval settings. **Suggest rules for my editors** sends Do it and What's wrong from VS Code, Cursor and JetBrains IDEs to the agent. **Open in <agent>** in History continues an agent's session in a terminal.
+- **Coding agents:** Claude Code and DeepSeek Harness are tested. Codex, Gemini CLI, Qwen Code, Copilot CLI, Cursor CLI, opencode, Kimi Code, Auggie, Goose, Droid, Qoder CLI and Kiro CLI are included but not tested yet. An agent runs in its project folder, a fixed one or the one open in your editor. lolPing asks you before Claude Code edits a file or runs a command; other agents follow their own approval settings. **Suggest rules for my editors** sends Do it and What's wrong from VS Code, Cursor and JetBrains IDEs to the agent. `Open in <agent>` in History continues an agent's session in a terminal.
 - **Agents ping you:** with **Let agents ping me** on, a coding agent you run yourself (in a terminal or an editor) can draw a ping or say a line near your pointer while it works. **Connect an app** copies the snippet for Claude Code, Claude Desktop, Codex, Cursor, VS Code, Windsurf, Zed, JetBrains IDEs and others; lolPing never edits their files.
 - **Your instructions:** a text box in Settings → Teammate sent with every ask, for example your tone, language, and the name and details to use in forms and replies.
 - **History:** asks and answers are kept on your computer, encrypted, for 30 days (up to 500 threads). Pause, clear or open it in Settings → Teammate. **Usage this month** shows the tokens your providers reported.
 - **Privacy:** nothing is captured until you ask. An ask sends a picture of the display under the spot, a closer view around it, the app and window title, what the teammate reads, the thread so far and Your instructions to the provider of the profile, and to no one else. **What the teammate reads** sets which of these it may read: text and buttons on screen, selected text and the focused field, the file behind the window (for Whole picture), and PDFs you view in the browser (off by default; the PDF is then downloaded once from its address, without your cookies). A coding agent gets the same through a local connection that has no network port, and sends it to its own provider. Keys, Your instructions and history stay on your computer, encrypted by the system. lolPing contacts no hosts of its own for this: only the providers you set up, and whatever an agent reaches.
 - On a Mac the teammate needs **Screen Recording** as well as Accessibility. The settings window walks you through it.
+
+</details>
 
 ## Known limitations
 
@@ -197,6 +200,8 @@ Each ping asks for something. You can rename each one, change what it asks for, 
 - On a Mac, the wheel can't open while a secure screen is showing, such as the login window or a password prompt, and Accessibility has to be allowed again after each update.
 
 ## Build from source
+
+<details><summary>Read: Build from source</summary>
 
 You need Node 22.12 or later, plus:
 
@@ -228,7 +233,11 @@ npm run dev
 
 Bump `version` in `package.json`, commit, then push a matching tag such as `v0.2.0`. The Release workflow creates the GitHub release as a draft. The Windows job attaches the installer, `latest.yml` and the installer's `.blockmap`, and the Mac job attaches the disk image. electron-updater needs both `latest.yml` and the `.blockmap` to update installed copies. A last job publishes the release once everything is attached.
 
+</details>
+
 ## How it works
+
+<details><summary>Read: How it works</summary>
 
 - **Input:** [`native/hook-helper`](native/hook-helper) is a small C++ process that owns the low-level mouse and keyboard hooks on Windows, or an event tap on macOS. It swallows the Alt + drag so the app underneath never sees it, and talks to Electron in JSON lines over stdin and stdout.
 - **Display:** Electron draws the wheel and pings in one transparent, click-through, always-on-top window per monitor ([`src/renderer/overlay`](src/renderer/overlay)), and plays the sounds through Web Audio.
@@ -238,6 +247,8 @@ Bump `version` in `package.json`, commit, then push a matching tag such as `v0.2
 - **Settings:** a Fluent UI window ([`src/renderer/settings`](src/renderer/settings)) with Mica on Windows, restyled like System Settings on macOS.
 - **Demo page:** [`site`](site) runs the same overlay code in the browser, with a small input shim in place of the helper. The README GIF is recorded from it.
 - **Design notes:** [docs/design.md](docs/design.md) covers the protocol, the input state machine and the multi-monitor maths. [docs/design-macos.md](docs/design-macos.md) covers the Mac port.
+
+</details>
 
 ## Contributing
 

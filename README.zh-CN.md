@@ -1,42 +1,33 @@
-<h1 align="center"><img src="assets/textures/generic_ping.png" width="56" alt=""><br>lolPing</h1>
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/media/native-wheel-zh-mobile.png">
+  <img src="docs/media/native-wheel-zh.png" width="1040" alt="从已发布演示中截取的轮盘。按住触发键，移动指针，松开发出信号。">
+</picture>
 
-<img src="docs/media/signal-guide.zh-CN.svg" width="920" alt="lolPing：跨应用的桌面信号轮盘。按住、拖动、松开。">
+# lolPing · 用轮盘标记桌面
 
-<p align="center"><strong>随手标记桌面的信号轮盘</strong></p>
-<p align="center">不用切换应用。按住触发键拖动，松手即可发出信号。</p>
-<p align="center"><a href="README.md">English</a> · 简体中文</p>
-<p align="center">
-  <a href="https://github.com/darrenprx/lolPing/releases/latest">上游版本下载</a> ·
-  <a href="docs/linux.md">Linux X11 构建</a> ·
-  <a href="#桌面架构">桌面架构</a> ·
-  <a href="LICENSE">MIT 许可证</a>
-</p>
-<p align="center"><img src="docs/media/demo.zh-CN.gif" width="880" alt="lolPing 轮盘在桌面应用上发出敌人消失信号"></p>
+想指出卡住的按钮，不必先解释它在第几行。按住 **Alt**（Mac 为 **Option**），拖向所需信号，松手即可发出标记；回到中心松开则取消。通话中要让对方看见信号，请共享**整个桌面**，而不是单个窗口。
 
-本仓库派生自 Danrui Meng 开发的 [darrenprx/lolPing](https://github.com/darrenprx/lolPing)。下文 Windows 和 macOS 的下载是上游发布版，并非本仓库发布的二进制包。实验性 Linux X11 构建另有说明。
+[English](README.md)　·　[按键说明](#使用)　·　[安装](#安装)　·　[上游发布版](https://github.com/darrenprx/lolPing/releases/latest)
 
-| 功能 | 怎么用 |
-| --- | --- |
-| 信号轮盘 | 按住 **Alt** 拖动，在扇区松手发出带音效的信号；Mac 用 **Option**。 |
-| 表情轮盘 | 按住 **Ctrl**（Mac 上的 **Control**），选用游戏表情或自己导入的图片。 |
-| 房间 | 同一房间里的朋友可以互相看到桌面信号。 |
-| AI 队友 | 默认关闭。开启后，用 **Win**（Mac 上的 **Command**）在屏幕位置提问。 |
-
-全屏录制可以录到信号与表情。lolPing 运行在桌面上，不会读取、修改或注入英雄联盟本身。
+**本仓库派生自 [Danrui Meng 的上游项目](https://github.com/darrenprx/lolPing)。** 这里的 Windows 和 macOS 下载链接指向上游构建，不是本仓库发布的安装包。实验性 [Linux X11](docs/linux.md) 提供独立的源码构建说明。
 
 ## 看一次手势演示
 
-![仓库演示页打开轮盘，在“未响应”的窗口上放下问号信号。](docs/media/demo.zh-CN.gif)
+![真实演示的第 0、40、65 帧：目标窗口、打开的轮盘和已落下的问号标记。](docs/media/native-gesture-zh.png)
 
-动图录自仓库的[浏览器演示页](site)，它复用了实际的[信号层渲染代码](src/renderer/overlay)。动图展示轮盘和标记，不是操作系统全局输入钩子的实测。更换触发键或扇区内容，可看[设置界面](#设置)。
+**一次手势，三帧看清。** 从左到右依次为目标窗口、打开的轮盘、落点标记。分镜与[动态原片](docs/media/demo.zh-CN.gif)来自项目自己的浏览器演示，使用同一套[叠层渲染器](src/renderer/overlay)；它们展示渲染效果，不代表操作系统全局快捷键已经通过这里的测试。
 
-| 想做什么 | 从哪里开始 |
-| --- | --- |
-| 在自己的屏幕上标记或发表情 | **Alt** 发信号，**Ctrl** 发表情。[其他按键和 Mac 对照](#使用) |
-| 让朋友在自己的屏幕上看到标记 | 创建或加入[房间](#和朋友一起发信号房间)。 |
-| 针对屏幕上的某点提问 | 主动开启 [AI 队友](#ai-队友)，并先了解会发给服务商哪些内容。 |
+<details><summary>播放原始动态记录（GIF）</summary>
 
-**选择版本：**[Windows 11 x64](#windows) · [Apple 芯片 Mac，macOS 13+（实验性）](#macos实验性) · [Linux X11 源码构建（实验性，不支持 Wayland）](docs/linux.md)。
+![已归档的轮盘与问号信号动态演示。](docs/media/demo.zh-CN.gif)
+
+</details>
+
+| 要做什么 | 对应交互 |
+| :-- | :-- |
+| **指出位置** · Alt / Option | 在当前屏幕放置信号，不必加入房间或启用 AI。[按键说明](#使用) |
+| **给个反应** · Ctrl / Control | 打开表情轮盘。[轮盘设置](#设置) |
+| **协作** · 可选 | 加入[房间](#和朋友一起发信号房间)，或配置 [AI 队友](#ai-队友)针对某点提问。启用前先了解各自的数据权限。 |
 
 ## 桌面架构
 
@@ -126,6 +117,8 @@ Mac 版需要 Apple 芯片（M1 或更新）的 Mac 和 macOS 13 或更新版本
 
 ## 更新
 
+<details><summary>展开：更新</summary>
+
 Windows 和 macOS 版本在启动 10 秒后向 GitHub 检查一次新版本，之后每 6 小时检查一次。有新版本时，屏幕上会出现提示，托盘菜单和**设置 → 应用 → 关于**里也会出现**更新**。更新前会先询问：在你点击之前不会下载任何内容。
 
 - **Windows：** 点一下即可下载安装程序、校验、静默安装到原来的文件夹，并重启 lolPing。重启后会打开设置窗口。
@@ -134,7 +127,11 @@ Windows 和 macOS 版本在启动 10 秒后向 GitHub 检查一次新版本，�
 - **自动检查更新**（设置 → 应用，默认开启）控制定时检查。关闭后，只有在你点击**检查更新**或**更新**时，lolPing 才会联系 GitHub。
 - **隐私：** 每次检查都会让 GitHub 知道你的 IP 地址和 lolPing 的版本号，别的都不会发送。
 
+</details>
+
 ## 和朋友一起发信号（房间）
+
+<details><summary>展开：和朋友一起发信号（房间）</summary>
 
 加入房间后，房间里的每个人都会在自己的屏幕上看到你的信号：位置相同（按各自的分辨率换算），下面带着你的名字。他们的信号也会出现在你的屏幕上。Windows 和 Mac 之间可以互通。
 
@@ -155,7 +152,11 @@ Windows 和 macOS 版本在启动 10 秒后向 GitHub 检查一次新版本，�
 - 一个房间最多 16 人。想移出某人，可以发起踢出投票，或者离开并创建一个新房间。
 - **隐私：** 信号、表情、文字、投票、表情图片和名字使用由房间码生成的密钥进行端到端加密，文字和投票不使用任何新的网络主机。同一网络中的人可以看到你的本地 IP 地址。开启互联网连接后，公共中继可以看到你的 IP 地址、匿名房间 ID 和发送时间，但永远看不到你的内容、图片和名字。关闭**允许互联网连接**即可只在局域网中使用。
 
+</details>
+
 ## AI 队友
+
+<details><summary>展开：AI 队友</summary>
 
 用提问轮盘对屏幕上的东西发信号，AI 队友会在那个位置回答：一句短话、它在相关位置发的信号，以及一张写着完整回答的卡片。它也可以替你去做你标记的事，动手前会先问你。它可以用你有密钥的模型、本地模型，或你电脑上的编程代理。队友默认关闭，在**设置 → 功能**里打开。支持 Windows 和 macOS（暂不支持 Linux）。
 
@@ -192,6 +193,8 @@ Windows 和 macOS 版本在启动 10 秒后向 GitHub 检查一次新版本，�
 - **隐私：** 在你提问之前，lolPing 不会截取任何内容。每次提问会把位置所在显示器的画面、位置附近的放大图、应用和窗口标题、队友能读到的内容、之前的对话和“你的说明”发给该配置的服务商，不会发给其他任何人。**队友能读什么**决定它可以读哪些内容：屏幕上的文字和按钮、选中的文字和输入框、窗口后面的文件（用于“全局”），以及浏览器里的 PDF（默认关闭；打开后会按地址下载一次该 PDF，不带你的 Cookie）。编程代理通过一个不开放任何网络端口的本地连接拿到同样的内容，再发给它自己的服务商。密钥、“你的说明”和历史保存在你的电脑上，由系统加密。lolPing 不会为此连接自己的服务器，只会连接你设置的服务商，以及代理自己访问的地址。
 - 在 Mac 上，队友除了辅助功能，还需要**屏幕录制**权限。设置窗口会一步步提示你。
 
+</details>
+
 ## 已知限制
 
 - 在以管理员身份运行的窗口（例如任务管理器）上无法打开轮盘，因为 Windows 不会把这些窗口的输入交给普通程序。
@@ -203,6 +206,8 @@ Windows 和 macOS 版本在启动 10 秒后向 GitHub 检查一次新版本，�
 - 在 Mac 上，登录窗口或密码提示等安全界面出现时无法打开轮盘；每次更新后需要重新允许辅助功能权限。
 
 ## 从源码构建
+
+<details><summary>展开：从源码构建</summary>
 
 需要 Node 22.12 或更新版本，以及：
 
@@ -234,7 +239,11 @@ npm run dev
 
 修改 `package.json` 中的 `version` 并提交，然后推送对应的标签，例如 `v0.2.0`。Release 工作流会先把 GitHub Release 创建为草稿。Windows 任务附加安装程序、`latest.yml` 和安装程序的 `.blockmap`，Mac 任务附加磁盘映像。electron-updater 需要 `latest.yml` 和 `.blockmap` 两者才能更新已安装的程序。全部附加完成后，最后一个任务会发布这个 Release。
 
+</details>
+
 ## 工作原理
+
+<details><summary>展开：工作原理</summary>
 
 - **输入：** [`native/hook-helper`](native/hook-helper) 是一个小型 C++ 进程，在 Windows 上负责底层鼠标和键盘钩子，在 macOS 上使用事件监听（event tap）。它会吞掉 Alt + 拖动，使下面的程序完全收不到，并通过 stdin/stdout 以 JSON 行与 Electron 通信。
 - **显示：** Electron 在每个显示器上用一个透明、可点击穿透、始终置顶的窗口绘制轮盘和信号（[`src/renderer/overlay`](src/renderer/overlay)），并用 Web Audio 播放音效。
@@ -244,6 +253,8 @@ npm run dev
 - **设置：** Fluent UI 窗口（[`src/renderer/settings`](src/renderer/settings)），在 Windows 上使用 Mica 材质，在 macOS 上采用“系统设置”风格。
 - **演示页：** [`site`](site) 在浏览器中运行同一套信号层代码，用一个小的输入适配层代替输入助手。README 里的 GIF 就是用它录制的。
 - **设计文档：** [docs/design.md](docs/design.md)（英文）介绍了通信协议、输入状态机和多显示器坐标换算；[docs/design-macos.md](docs/design-macos.md)（英文）介绍了 Mac 版的移植。
+
+</details>
 
 ## 参与开发
 
